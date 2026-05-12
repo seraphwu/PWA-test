@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA 通知測試</title>
+    <!-- 引入 PWA manifest，使用相對路徑以支援 GitHub Pages -->
+    <link rel="manifest" href="./manifest.json">
+    <!-- iOS 支援設定 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PWA 通知測試">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <!-- 引入 CSS -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>PWA 通知測試</h1>
+        
+        <div class="status-card">
+            <h2>狀態資訊</h2>
+            <p>通知權限狀態: <span id="permission-status" class="status-badge unknown">檢查中...</span></p>
+            <p>PWA 安裝狀態: <span id="install-status" class="status-badge not-installed">未安裝或不適用</span></p>
+        </div>
+
+        <div class="actions">
+            <!-- 申請通知權限的按鈕 -->
+            <button id="btn-request-permission" class="btn primary">申請通知權限</button>
+            <!-- 發送本地測試通知的按鈕 -->
+            <button id="btn-send-local" class="btn" disabled>發送本地測試通知</button>
+            <!-- 排程通知按鈕 (例如 5 秒後通知) -->
+            <button id="btn-send-scheduled" class="btn" disabled>發送排程通知 (5秒後)</button>
+            <!-- 安裝 PWA 的提示按鈕，預設隱藏 -->
+            <button id="btn-install-pwa" class="btn install-btn" style="display: none;">安裝此 PWA</button>
+        </div>
+
+        <div class="logs-container">
+            <h2>執行紀錄</h2>
+            <div id="logs" class="logs"></div>
+        </div>
+    </div>
+
+    <!-- 引入主邏輯 -->
+    <script src="./app.js"></script>
+</body>
+</html>
